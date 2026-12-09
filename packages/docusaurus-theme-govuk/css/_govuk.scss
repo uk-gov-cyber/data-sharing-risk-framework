@@ -1,0 +1,20 @@
+// GOV.UK Frontend, configured for Docusaurus.
+//
+// Every setting here is !default so a site can override it, along with any
+// other GOV.UK Frontend setting, by loading this module first:
+//
+//   @use "docusaurus-theme-govuk/css/govuk" with (
+//     $govuk-page-width: 1200px
+//   );
+//   @use "docusaurus-theme-govuk/css/docusaurus";
+
+@forward "govuk-frontend" with (
+  // GDS Transport may only be used on GOV.UK domains. To use it, set
+  // `$govuk-font-family: "GDS Transport", arial, sans-serif`.
+  $govuk-font-family: (arial, sans-serif) !default,
+  // Let webpack resolve and fingerprint fonts and images from the package,
+  // so they work with any Docusaurus `baseUrl`.
+  $govuk-assets-path: "~govuk-frontend/dist/govuk/assets/" !default,
+  // Wider than the GOV.UK default of 960px to fit the docs side navigation.
+  $govuk-page-width: 1100px !default
+);

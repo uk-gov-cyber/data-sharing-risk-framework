@@ -1,3 +1,8 @@
+---
+sidebar_label: Glossary
+sidebar_position: 1
+---
+
 # Glossary
 
 **Data-sharing:** The exposure of data across any risk boundary, regardless of whether it has been moved or copied

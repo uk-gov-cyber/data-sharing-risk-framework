@@ -1,3 +1,8 @@
+---
+sidebar_label: Core elements and relationships
+sidebar_position: 2
+---
+
 © Crown Copyright (DCMS 2026) 
 
 # The DSRF Data Model: Core Elements and Relationships # 

@@ -1,0 +1,80 @@
+// Neutralise Infima (the CSS framework used by @docusaurus/theme-classic)
+// so it does not fight GOV.UK Frontend. Infima mostly styles bare elements,
+// so most of this sets its custom properties to GOV.UK values or zero.
+
+@use "govuk" as *;
+
+:root {
+  --ifm-font-family-base: #{$govuk-font-family};
+  --ifm-heading-font-family: var(--ifm-font-family-base);
+  --ifm-font-family-monospace: ui-monospace, sfmono-regular, menlo, consolas,
+    "Liberation Mono", monospace;
+  --ifm-font-color-base: #{govuk-functional-colour(text)};
+  --ifm-heading-color: var(--ifm-font-color-base);
+  --ifm-font-weight-bold: #{$govuk-font-weight-bold};
+  --ifm-heading-font-weight: #{$govuk-font-weight-bold};
+  --ifm-background-color: #{govuk-functional-colour(body-background)};
+  --ifm-background-surface-color: var(--ifm-background-color);
+
+  --ifm-color-primary: #{govuk-functional-colour(link)};
+  --ifm-link-color: #{govuk-functional-colour(link)};
+  --ifm-link-hover-color: #{govuk-functional-colour(link-hover)};
+  --ifm-link-hover-decoration: underline;
+
+  --ifm-global-radius: 0;
+  --ifm-global-shadow-lw: none;
+  --ifm-global-shadow-md: none;
+  --ifm-global-shadow-tl: none;
+  --ifm-navbar-height: 0px;
+
+  // GOV.UK Frontend styles are class based, so bare elements get no spacing
+  --ifm-paragraph-margin-bottom: 0;
+  --ifm-heading-margin-top: 0;
+  --ifm-heading-margin-bottom: 0;
+  --ifm-list-margin: 0;
+  --ifm-list-left-padding: 0;
+  --ifm-list-item-margin: 0;
+  --ifm-hr-height: 0;
+  --ifm-hr-background-color: transparent;
+  --ifm-hr-margin-vertical: 0;
+
+  --ifm-table-background: transparent;
+  --ifm-table-stripe-background: transparent;
+  --ifm-table-head-background: transparent;
+  --ifm-table-border-width: 0;
+  --ifm-table-border-color: transparent;
+
+  --ifm-code-background: #{govuk-colour("black", "tint-95")};
+  --ifm-code-border-radius: 0;
+  --ifm-code-font-size: 0.875em;
+  --ifm-pre-background: var(--ifm-code-background);
+}
+
+// Infima sets tables to `display: block` to make them scroll. Tables are
+// wrapped in .app-table-wrapper instead.
+.govuk-table {
+  display: table;
+}
+
+// Infima colours bare headings, which stops GOV.UK components such as the
+// notification banner from setting heading colours by inheritance.
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: inherit;
+}
+
+code {
+  border: 0;
+  vertical-align: baseline;
+}
+
+// Classic's layout makes the main wrapper a flex container, which causes
+// .govuk-width-container's auto margins to shrink it to fit its content.
+// (Doubled class to beat the CSS module, which loads later.)
+.main-wrapper.main-wrapper {
+  display: block;
+}
