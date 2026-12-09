@@ -110,8 +110,8 @@ const config = {
       },
       govuk: {
         phaseBanner: {
-          tag: 'Alpha',
-          text: 'This is a new framework. Your <a class="govuk-link" href="mailto:NSDC@dsit.gov.uk">feedback</a> will help us to improve it.',
+          tag: 'Beta',
+          text: 'This framework is in development. Your <a class="govuk-link" href="mailto:NSDC@dsit.gov.uk">feedback</a> will help us to improve it.',
         },
         licence: 'ogl',
         copyright: 'crown',
