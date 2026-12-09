@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkdsrf_website||=[]).push([[546],{5830(a){a.exports=JSON.parse('{"metadata":{"permalink":"/data-sharing-risk-framework/blog","page":1,"postsPerPage":10,"totalPages":1,"totalCount":0,"blogDescription":"News and updates about the Data Sharing Risk Framework","blogTitle":"Blog"}}')}}]);
