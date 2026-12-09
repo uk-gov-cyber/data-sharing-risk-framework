@@ -3,8 +3,10 @@ const {themes: prismThemes} = require('prism-react-renderer');
 const demoteExtraH1s = require('./src/remark/demote-extra-h1s');
 
 const repoUrl = 'https://github.com/uk-gov-cyber/data-sharing-risk-framework';
-// TODO: replace with the URL of the demo
-const demoUrl = '/demo';
+
+// PR previews are built with BASE_URL set to their own subpath
+// (see .github/workflows/preview.yml).
+const isPreview = Boolean(process.env.BASE_URL);
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
@@ -13,7 +15,9 @@ const config = {
     'A set of tools to help organisations assess the risk of sharing data',
 
   url: 'https://uk-gov-cyber.github.io',
-  baseUrl: '/data-sharing-risk-framework/',
+  baseUrl: process.env.BASE_URL || '/data-sharing-risk-framework/',
+  // Keep PR previews out of search engines
+  noIndex: isPreview,
   organizationName: 'uk-gov-cyber',
   projectName: 'data-sharing-risk-framework',
   trailingSlash: false,
@@ -89,7 +93,6 @@ const config = {
           {type: 'docSidebar', sidebarId: 'introduction', label: 'Introduction'},
           {type: 'docSidebar', sidebarId: 'dataModel', label: 'Data model'},
           {type: 'docSidebar', sidebarId: 'glossary', label: 'Glossary'},
-          {to: demoUrl, label: 'Demo'},
           {to: '/blog', label: 'Blog', position: 'right'},
           {
             href: repoUrl,

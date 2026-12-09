@@ -10,9 +10,22 @@ html {
   text-size-adjust: 100%;
 }
 
-body {
+// Infima sets `html, body { height: 100% }`, which stops the body (and its
+// white background) at one viewport tall, so the grey template background
+// shows behind any content below the fold. Let the body grow with its
+// content instead, and stretch the app root so the footer still sits at the
+// bottom of short pages. (`html body` to beat Infima, which loads later.)
+html body {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  min-height: 100%;
   margin: 0;
   background-color: govuk-functional-colour(body-background);
+}
+
+#__docusaurus {
+  flex: 1 0 auto;
 }
 
 // Service navigation: right-aligned items and icon links

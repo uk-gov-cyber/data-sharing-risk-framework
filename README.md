@@ -62,7 +62,16 @@ Contact the Data Interoperability Group at [NSDC@dsit.gov.uk](mailto:NSDC@dsit.g
 
 ## The website
 
-The documentation is published as a website built with [Docusaurus](https://docusaurus.io) and styled with the [GOV.UK Design System](https://design-system.service.gov.uk/).
+The documentation is published at **https://uk-gov-cyber.github.io/data-sharing-risk-framework/**. The website is built with [Docusaurus](https://docusaurus.io) and styled with the [GOV.UK Design System](https://design-system.service.gov.uk/).
+
+### Publishing and previews
+
+The site is deployed to GitHub Pages by [GitHub Actions](.github/workflows):
+
+- **Every push to `main`** rebuilds and publishes the live site.
+- **Every pull request** gets its own preview at `https://uk-gov-cyber.github.io/data-sharing-risk-framework/pr-preview/pr-<number>/`. A comment on the pull request links to it. The preview updates on each push and is removed when the pull request is closed. If the build fails, for example because of a broken link, the pull request check fails.
+
+Both workflows publish to the `gh-pages` branch. Don't edit that branch by hand.
 
 ### Run it locally
 

@@ -1,0 +1,39 @@
+name: Deploy website
+
+# Builds the site from main and publishes it to the root of the gh-pages
+# branch, which GitHub Pages serves. PR previews live in gh-pages/pr-preview/
+# (see preview.yml) and are left untouched by this workflow.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: gh-pages
+          folder: build
+          clean-exclude: pr-preview/
+          force: false

@@ -23,11 +23,6 @@ const sections = [
     title: 'Glossary',
     description: 'Definitions of the terms used throughout the framework.',
   },
-  {
-    to: '/demo',
-    title: 'Demo',
-    description: 'See the framework in use.',
-  },
 ];
 
 function useSidebarLink(sidebarId) {
@@ -71,17 +66,11 @@ export default function Home() {
             {sections.map((section) => (
               <div
                 key={section.title}
-                className="govuk-grid-column-one-quarter-from-desktop">
+                className="govuk-grid-column-one-third-from-desktop">
                 <h3 className="govuk-heading-m">
-                  {section.sidebarId ? (
-                    <SidebarLink sidebarId={section.sidebarId}>
-                      {section.title}
-                    </SidebarLink>
-                  ) : (
-                    <Link className="govuk-link" to={section.to}>
-                      {section.title}
-                    </Link>
-                  )}
+                  <SidebarLink sidebarId={section.sidebarId}>
+                    {section.title}
+                  </SidebarLink>
                 </h3>
                 <p className="govuk-body">{section.description}</p>
               </div>
