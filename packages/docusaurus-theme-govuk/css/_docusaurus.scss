@@ -1,0 +1,320 @@
+// Styles for Docusaurus specific parts of the page that have no GOV.UK
+// Frontend equivalent. These use the `app-` prefix, following the GOV.UK
+// Frontend convention for non-Frontend components.
+
+@use "govuk" as *;
+@use "infima";
+
+html {
+  background-color: govuk-functional-colour(template-background);
+  text-size-adjust: 100%;
+}
+
+// Infima sets `html, body { height: 100% }`, which stops the body (and its
+// white background) at one viewport tall, so the grey template background
+// shows behind any content below the fold. Let the body grow with its
+// content instead, and stretch the app root so the footer still sits at the
+// bottom of short pages. (`html body` to beat Infima, which loads later.)
+html body {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  min-height: 100%;
+  margin: 0;
+  background-color: govuk-functional-colour(body-background);
+}
+
+#__docusaurus {
+  flex: 1 0 auto;
+}
+
+// Service navigation: right-aligned items and icon links
+
+.app-service-navigation__item--end {
+  @include govuk-media-query($from: tablet) {
+    margin-left: auto;
+  }
+}
+
+.app-service-navigation__icon-label {
+  display: inline-flex;
+  align-items: center;
+  gap: govuk-spacing(2);
+  vertical-align: middle;
+}
+
+.app-nav-icon {
+  flex-shrink: 0;
+}
+
+// Icon only from tablet up. The label stays as the link's accessible name.
+.app-service-navigation__icon-text {
+  @include govuk-media-query($from: tablet) {
+    @include govuk-visually-hidden;
+  }
+}
+
+// Docs layout
+
+.app-docs-layout:not(.app-docs-layout--single) {
+  @include govuk-media-query($from: desktop) {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    column-gap: govuk-spacing(8);
+  }
+}
+
+.app-docs-layout__mobile-nav {
+  margin-top: govuk-spacing(4);
+
+  @include govuk-media-query($from: desktop) {
+    display: none;
+  }
+
+  .govuk-details {
+    margin-bottom: 0;
+  }
+
+  .app-side-nav {
+    padding-top: 0;
+  }
+}
+
+.app-docs-layout__desktop-nav {
+  display: none;
+
+  @include govuk-media-query($from: desktop) {
+    display: block;
+    position: sticky;
+    top: 0;
+    max-height: 100vh;
+    overflow-y: auto;
+  }
+}
+
+.app-docs-layout__main {
+  min-width: 0;
+
+  &.govuk-main-wrapper {
+    padding-top: 0;
+  }
+}
+
+.app-doc {
+  max-width: 50em;
+}
+
+.app-doc__article {
+  padding-top: govuk-spacing(6);
+}
+
+.govuk-breadcrumbs + .app-doc__article {
+  padding-top: govuk-spacing(4);
+}
+
+.app-doc__footer {
+  margin-top: govuk-spacing(8);
+  padding-top: govuk-spacing(4);
+  border-top: 1px solid govuk-functional-colour(border);
+}
+
+.app-doc__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: govuk-spacing(2);
+}
+
+// Side navigation, based on the GOV.UK Design System website's sub navigation
+
+.app-side-nav {
+  @include govuk-font($size: 16);
+  padding-top: govuk-spacing(6);
+  padding-bottom: govuk-spacing(6);
+}
+
+.app-side-nav__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  .app-side-nav__list {
+    margin-left: govuk-spacing(3);
+  }
+}
+
+.app-side-nav__section {
+  margin-bottom: govuk-spacing(4);
+}
+
+.app-side-nav__heading {
+  @include govuk-font($size: 19, $weight: bold);
+  margin: 0 0 govuk-spacing(2);
+}
+
+.app-side-nav__item {
+  margin: 0;
+  padding: govuk-spacing(1) 0 govuk-spacing(1) govuk-spacing(3);
+  border-left: $govuk-border-width-narrow solid transparent;
+}
+
+.app-side-nav__item--current {
+  border-left-color: govuk-functional-colour(brand);
+  background-color: govuk-functional-colour(surface-background);
+
+  > .app-side-nav__link {
+    font-weight: $govuk-font-weight-bold;
+  }
+}
+
+.app-side-nav__link:not(:hover, :focus) {
+  text-decoration: none;
+}
+
+// Blog
+
+.app-blog {
+  padding-top: govuk-spacing(6);
+}
+
+.app-blog__list-item {
+  margin-bottom: govuk-spacing(6);
+  padding-bottom: govuk-spacing(6);
+  border-bottom: 1px solid govuk-functional-colour(border);
+}
+
+.app-blog__header {
+  margin-bottom: govuk-spacing(6);
+
+  .govuk-heading-xl,
+  .govuk-heading-l {
+    margin-bottom: govuk-spacing(2);
+  }
+}
+
+.app-blog__meta {
+  margin-bottom: 0;
+  color: govuk-functional-colour(secondary-text);
+}
+
+// Tags
+
+.app-tags__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: govuk-spacing(2);
+  margin-bottom: govuk-spacing(4);
+
+  > li {
+    margin-bottom: 0;
+  }
+}
+
+.app-tag-link {
+  @include govuk-link-common;
+  text-decoration: none;
+
+  &:hover .govuk-tag {
+    text-decoration: underline;
+  }
+}
+
+// "Contents" list, as used on GOV.UK guidance pages
+
+.app-contents-list {
+  margin-bottom: govuk-spacing(8);
+}
+
+.app-contents-list__title {
+  @include govuk-font($size: 19);
+  margin: 0 0 govuk-spacing(2);
+}
+
+.app-contents-list__list {
+  @include govuk-font($size: 19);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-contents-list__item {
+  position: relative;
+  margin-bottom: govuk-spacing(1);
+  padding-left: 25px;
+
+  &::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    width: 20px;
+    overflow: hidden;
+  }
+}
+
+// Markdown content
+
+.app-prose {
+  // Headings directly after paragraphs and lists need more space above them,
+  // as GOV.UK Frontend headings only have bottom margins.
+  :is(p, ul, ol, table, .app-table-wrapper) + :is(h2, h3) {
+    padding-top: govuk-spacing(4);
+  }
+
+  li > p,
+  li > .govuk-list {
+    margin-bottom: govuk-spacing(1);
+  }
+
+  :not(pre) > code {
+    padding: 0 govuk-spacing(1);
+    font-family: var(--ifm-font-family-monospace);
+    background-color: var(--ifm-code-background);
+    color: govuk-functional-colour(text);
+  }
+
+  img {
+    max-width: 100%;
+  }
+}
+
+.app-table-wrapper {
+  margin-bottom: govuk-spacing(6);
+  overflow-x: auto;
+
+  .govuk-table {
+    margin-bottom: 0;
+  }
+}
+
+// GOV.UK Frontend wraps warning text in <strong>, which cannot contain the
+// block content an admonition may have, so WarningText uses a <div>.
+.govuk-warning-text__text {
+  font-weight: $govuk-font-weight-bold;
+
+  > .govuk-body {
+    font-weight: inherit;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+// Code blocks (Prism)
+
+.theme-code-block {
+  margin-bottom: govuk-spacing(6);
+  border: 1px solid govuk-functional-colour(border);
+  box-shadow: none;
+
+  pre {
+    @include govuk-font($size: 16);
+    font-family: var(--ifm-font-family-monospace);
+  }
+}
+
+// Heading anchor links
+
+.hash-link {
+  @include govuk-link-style-default;
+  text-decoration: none;
+}

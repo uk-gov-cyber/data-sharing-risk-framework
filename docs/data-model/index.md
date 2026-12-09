@@ -1,3 +1,8 @@
+---
+sidebar_label: Understanding the data model
+sidebar_position: 1
+---
+
 © Crown Copyright (DCMS 2026) 
 
 # Understanding the DSRF Data Model
